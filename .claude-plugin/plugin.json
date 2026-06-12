@@ -1,0 +1,19 @@
+{
+  "name": "adlc",
+  "displayName": "Spec-Driven ADLC",
+  "description": "Spec-driven Agentic Development Lifecycle: constitution-governed phases (baseline, specify, design-api, plan, tasks), API-spec-first contracts, 12-factor app enforcement via hooks, Ralph-loop autonomous implementation with gated tasks, and independent subagent verification. Works for greenfield and brownfield projects. Code context is served graph-first from a Graphify knowledge graph (via graphify-mcp) to cut token usage; files remain ground truth for edits and verification.",
+  "version": "1.0.0",
+  "author": {
+    "name": "ADLC Plugin"
+  },
+  "keywords": [
+    "spec-driven-development",
+    "adlc",
+    "openapi",
+    "12-factor",
+    "ralph-loop",
+    "agentic"
+  ],
+  "hooks": "./hooks/hooks.json",
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ADLC tasks.json",
+  "type": "object",
+  "required": [
+    "feature",
+    "tasks"
+  ],
+  "properties": {
+    "feature": {
+      "type": "string",
+      "description": "e.g. 001-user-auth"
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "description",
+          "requirements",
+          "verify",
+          "done"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^T-[0-9]{3}$"
+          },
+          "description": {
+            "type": "string",
+            "description": "One deliverable, sized for one fresh-context iteration (~one small PR)"
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "EARS ids (FR-001...) this task satisfies"
+          },
+          "verify": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "description": "Exact commands that prove done (tests/lint/contract)"
+          },
+          "gate": {
+            "type": "boolean",
+            "default": false,
+            "description": "true = pause Ralph loop for human approval (migrations, auth, payments, deletion, major bumps)"
+          },
+          "done": {
+            "type": "boolean",
+            "default": false
+          },
+          "blocked": {
+            "type": "string",
+            "description": "Set with reason if 3 failed iterations or contract conflict"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Graph-derived file hints: where this task's work lives. Seeds .adlc/read-targets.json each iteration."
+          }
+        }
+      }
+    }
+  }
+}

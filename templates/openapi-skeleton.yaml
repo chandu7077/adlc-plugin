@@ -1,0 +1,73 @@
+openapi: 3.1.0
+info:
+  title: <Feature/Service> API
+  version: 0.1.0
+  description: |
+    Contract authored BEFORE implementation (/adlc:design-api).
+    Code conforms to this spec; changes route back through design-api.
+servers:
+  - url: "{baseUrl}"
+    variables:
+      baseUrl:
+        default: http://localhost:8080   # config via env in real deployments (Factor III)
+tags:
+  - name: <resource>
+security:
+  - bearerAuth: []
+paths:
+  /v1/<resources>:
+    get:
+      operationId: list<Resources>
+      tags: [<resource>]
+      x-adlc-requirements: [FR-001]      # REQUIRED: map every operation to spec FR ids
+      summary: List <resources> (paginated)
+      parameters:
+        - $ref: "#/components/parameters/PageSize"
+        - $ref: "#/components/parameters/PageToken"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/<Resource>List" }
+              examples:
+                ok: { value: { items: [], nextPageToken: null } }
+        default:
+          $ref: "#/components/responses/Problem"
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+  parameters:
+    PageSize:  { name: pageSize,  in: query, schema: { type: integer, maximum: 100, default: 20 } }
+    PageToken: { name: pageToken, in: query, schema: { type: string } }
+  schemas:
+    <Resource>:
+      type: object
+      required: [id]
+      properties:
+        id: { type: string, format: uuid }
+    <Resource>List:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/<Resource>" } }
+        nextPageToken: { type: [string, "null"] }
+    Problem:                              # RFC 9457
+      type: object
+      properties:
+        type: { type: string, format: uri }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string }
+  responses:
+    Problem:
+      description: Error (RFC 9457)
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+# ---- Self-review checklist (when spectral unavailable) ----
+# [ ] every operation: operationId, tags, x-adlc-requirements, examples, default Problem response
+# [ ] auth applied per operation; securitySchemes defined
+# [ ] collections paginated; no inline duplicate schemas; consistent naming
+# [ ] no 200-with-error-body; status codes meaningful

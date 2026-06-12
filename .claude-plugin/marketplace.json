@@ -1,0 +1,13 @@
+{
+  "name": "adlc-marketplace",
+  "owner": {
+    "name": "ADLC Plugin"
+  },
+  "plugins": [
+    {
+      "name": "adlc",
+      "source": "./",
+      "description": "Spec-driven Agentic Development Lifecycle plugin: spec pipeline, API-first contracts, 12-factor enforcement, Ralph loops, verifier subagents."
+    }
+  ]
+}
